@@ -1,0 +1,33 @@
+apiVersion: v1alpha1
+kind: AgentConfig
+metadata:
+  name: <SNO-HOSTNAME>
+rendezvousIP: <SNO-IP>
+hosts:
+  - hostname: <SNO-HOSTNAME>
+    role: master
+    rootDeviceHints:
+      serialNumber: "<SNO-SSD-Serial-Number-OS>"
+    interfaces:
+      - name: <SNO-Interface-Name>
+        macAddress: "<SNO-Interface-MAC-Address>"
+    networkConfig:
+      interfaces:
+        - name: <SNO-Interface-Name>
+          type: ethernet
+          state: up
+          ipv4:
+            enabled: true
+            address:
+              - ip: <SNO-IP>
+                prefix-length: 24
+            dhcp: false
+      dns-resolver:
+        config:
+          server:
+            - <DNS-IP>
+      routes:
+        config:
+          - destination: 0.0.0.0/0
+            next-hop-address: <Gateway-IP>
+            next-hop-interface: <SNO-Interface-Name>
